@@ -20,6 +20,24 @@ export const getBooks = async (req, res) => {
   }
 };
 
+export const getSingleBook = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const book = await Book.findById(id);
+    return res.status(200).json({
+      success: true,
+      message: "book retrieved successfully",
+      data: book,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Error fetching books",
+      error: error.message,
+    });
+  }
+};
+
 export const addBook = async (req, res) => {
   try {
     const { title, author, releaseYear, pages, genre } = req.body;
@@ -41,7 +59,7 @@ export const addBook = async (req, res) => {
 
     const savedBook = await newBook.save();
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: `Book titled ${title} added successfully`,
       data: savedBook,
@@ -53,7 +71,7 @@ export const addBook = async (req, res) => {
         message: "Book with this title already exists",
       });
     }
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Error adding book",
       error: error.message,
@@ -89,7 +107,7 @@ export const updateBook = async (req, res) => {
         message: "Book with this title already exists",
       });
     }
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Error updating book",
       error: error.message,
@@ -102,13 +120,13 @@ export const deleteBook = async (req, res) => {
     const { id } = req.params;
     const deletedBook = await Book.findByIdAndDelete(id);
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: `Book with ID ${id} deleted successfully`,
       data: deletedBook,
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Error deleting book",
       error: error.message,
